@@ -123,6 +123,12 @@ Works in all modern browsers:
 ## About
 
 This project is a single-page site that shares random facts and photos about Egypt every time someone visits. Built as a learning project to practice HTML, CSS, and JavaScript.
+## About
+
+This project is a single-page site that shares random facts and photos about Egypt every time someone visits. Built as a learning project to practice HTML, CSS, and JavaScript.
+
+**Author:** Yassin
+**Tech stack:** HTML, CSS, JavaScript (no frameworks)
 ---
 
 ## 📞 Contact Info
