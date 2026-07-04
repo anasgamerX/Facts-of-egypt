@@ -159,16 +159,45 @@ ul { list-style: none; }
 }
 .hero-bg {
   position: absolute;
-  inset: -10%;
+  inset: -20%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  animation: kenBurns 20s ease-in-out infinite alternate;
-  transition: background-image 0.8s ease;
+
+  /* GPU acceleration — eliminates ALL jank */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0) scale(1.0);
+
+  /* Start invisible — fades in only after image loads */
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Animation paused until image is ready */
+  animation: kenBurns 38s linear infinite;
+  animation-play-state: paused;
 }
+
+/* Image loaded — fade in + start animation */
+.hero-bg.loaded {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* ── Smooth seamless Ken Burns loop ──────────
+   Key rules:
+   • 0% and 100% are IDENTICAL → zero jump at loop point
+   • linear timing → no deceleration stutter
+   • All 4 waypoints use translate3d for GPU
+   • Gentle movement — not too fast, not too slow
+──────────────────────────────────────────── */
 @keyframes kenBurns {
-  from { transform: scale(1)   translateX(0);      }
-  to   { transform: scale(1.1) translateX(-2%);    }
+  0%   { transform: translateZ(0) scale(1.00) translate3d(  0%,    0%,  0); }
+  25%  { transform: translateZ(0) scale(1.07) translate3d(-1.5%,  0.4%, 0); }
+  50%  { transform: translateZ(0) scale(1.12) translate3d(-2.4%, -0.5%, 0); }
+  75%  { transform: translateZ(0) scale(1.06) translate3d(-1.0%,  0.8%, 0); }
+  100% { transform: translateZ(0) scale(1.00) translate3d(  0%,    0%,  0); }
 }
 .hero-overlay {
   position: absolute;
@@ -951,8 +980,4 @@ section { padding: 100px 0; }
   .hero-btns { flex-direction: column; align-items: center; }
   .contact-card { flex-direction: column; text-align: center; }
   .contact-arrow { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

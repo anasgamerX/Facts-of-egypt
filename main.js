@@ -126,21 +126,39 @@ function initNav() {
    DOM — HERO BACKGROUND (random image each visit)
 ══════════════════════════════════════════════ */
 function initHero() {
-  const heroImages = [
+  const heroImages = shuffle([
     '1548013146-72479768bada',
     '1568322445389-f64ac2515020',
     '1572252009286-268acec5ca0a',
     '1553913861-c0fddf2619ee',
     '1547471080-7cc2caa01a7e',
     '1527631120741-5fbb3eb19c42',
-  ];
-  const chosen = heroImages[Math.floor(Math.random() * heroImages.length)];
+    '1590001155093-a55c18e9bfb3',
+    '1559583985-c80d8ad9b29d',
+  ]);
+
   const bg = document.getElementById('heroBg');
-  const url = imgUrl(chosen, 1800);
-  const preload = new Image();
-  preload.onload  = () => { bg.style.backgroundImage = `url('${url}')`; };
-  preload.onerror = () => { bg.style.background = 'linear-gradient(135deg, #1a0f00 0%, #3d2a00 50%, #1a0f00 100%)'; };
-  preload.src = url;
+  let attempt = 0;
+
+  function tryLoad() {
+    if (attempt >= heroImages.length) {
+      bg.style.background =
+        'linear-gradient(160deg, #1a0e00 0%, #3b2500 35%, #1e1000 65%, #0a0500 100%)';
+      requestAnimationFrame(() => requestAnimationFrame(() => bg.classList.add('loaded')));
+      return;
+    }
+    const id  = heroImages[attempt];
+    const url = imgUrl(id, 1920);
+    const img = new Image();
+    img.onload = () => {
+      bg.style.backgroundImage = `url('${url}')`;
+      requestAnimationFrame(() => requestAnimationFrame(() => bg.classList.add('loaded')));
+    };
+    img.onerror = () => { attempt++; tryLoad(); };
+    img.src = url;
+  }
+
+  tryLoad();
 }
 
 /* ══════════════════════════════════════════════
