@@ -120,7 +120,15 @@ Works in all modern browsers:
 - Image error handling (broken images hidden gracefully)
 - Keyboard-accessible lightbox (arrow keys + Escape)
 - Active nav link highlighting on scroll
+## About
 
+This project is a single-page site that shares random facts and photos about Egypt every time someone visits. Built as a learning project to practice HTML, CSS, and JavaScript.
+## About
+
+This project is a single-page site that shares random facts and photos about Egypt every time someone visits. Built as a learning project to practice HTML, CSS, and JavaScript.
+
+**Author:** Yassin
+**Tech stack:** HTML, CSS, JavaScript (no frameworks)
 ---
 
 ## 📞 Contact Info
